@@ -44,7 +44,7 @@ export const websites = [
         points: ["Bold, motion-heavy design", "Reels and case studies", "Next.js, SEO-ready"],
         tags: ["Portfolio", "Next.js", "Motion"],
         image: "/images/sites/portfolio.jpg",
-        link: "https://shivam-s-portfolio-smoky.vercel.app/",
+        link: "https://shivam.vzualvibe.com/",
         accent: "#f97316",
     },
     {
