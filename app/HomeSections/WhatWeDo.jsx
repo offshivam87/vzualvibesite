@@ -1,117 +1,233 @@
 "use client"
-import React from 'react'
-import { motion } from "motion/react"
+
+import { useRef } from "react"
 import Link from "next/link"
-import shortImage from "@/public/images/short-form-editing.png"
-import webImage from "@/public/images/web-app-development.png"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useGSAP } from "@gsap/react"
+import { Clapperboard, Film, Sparkles, Code, ArrowRight } from "lucide-react"
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const services = [
     {
-        id: 1,
-        title: "Premium Website Development",
-        desc: "We build high-conversion, SEO-optimized, and lightning-fast web experiences using the latest tech stack to turn visitors into loyal customers. Your website is your 24/7 salesman.",
-        image: webImage,
-        tech: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
-        points: [
-            "High-conversion website design",
-            "SEO optimized architecture",
-            "Fast and scalable performance"
-        ]
+        no: "01",
+        title: "Short-Form",
+        Icon: Clapperboard,
+        tag: "Reels · Shorts · TikTok",
+        points: ["Hook-first editing", "Word-by-word captions", "Trending SFX & music", "Retention pacing"],
     },
     {
-        id: 2,
-        title: "Trending Video Editing",
-        desc: "Harness the power of attention. We craft engaging, high-impact Reels, TikToks, Shorts, and cinematic long-form videos designed to stop the scroll and drive viral growth for your brand.",
-        image: shortImage,
-        tech: ["Motion Graphics", "Short-Form", "Long-Form", "Color Grading"],
-        points: [
-            "Scroll-stopping short videos",
-            "Cinematic storytelling edits",
-            "Viral-focused pacing & retention"
-        ]
-    }
-];
+        no: "02",
+        title: "Long-Form",
+        Icon: Film,
+        tag: "YouTube · Podcasts",
+        points: ["Story-driven cuts", "Talking-head edits", "Color grading", "Sound design"],
+    },
+    {
+        no: "03",
+        title: "Motion",
+        Icon: Sparkles,
+        tag: "Graphics · Ads",
+        points: ["Animated titles", "Explainer videos", "Kinetic typography", "Logo animation"],
+    },
+    {
+        no: "04",
+        title: "Websites",
+        Icon: Code,
+        tag: "Next.js · React",
+        points: ["High-conversion design", "SEO-ready build", "Lightning-fast pages", "Scalable code"],
+    },
+]
+
+/** The face-down side of every card: an amber line pattern with the VV mark. */
+function CardBack() {
+    return (
+        <div className="svc-face svc-back" aria-hidden>
+            <svg viewBox="0 0 200 280" className="svc-back-art" preserveAspectRatio="none">
+                <rect x="8" y="8" width="184" height="264" rx="10" />
+                <rect x="16" y="16" width="168" height="248" rx="6" />
+                <path d="M16 16 L100 140 L184 16 M16 264 L100 140 L184 264 M16 140 H184 M100 16 V264" />
+                <path d="M16 78 L100 140 L184 78 M16 202 L100 140 L184 202" />
+                <circle cx="100" cy="140" r="44" />
+                <circle cx="100" cy="140" r="30" />
+                <path d="M100 84 L148 140 L100 196 L52 140 Z" />
+            </svg>
+            <span className="svc-back-mark">VV</span>
+        </div>
+    )
+}
+
+function CardFront({ s }) {
+    const { Icon } = s
+    return (
+        <div className="svc-face svc-front">
+            <div className="svc-front-top">
+                <span className="svc-title">{s.title}</span>
+                <span className="svc-icon"><Icon size={18} strokeWidth={2.4} /></span>
+            </div>
+            <span className="svc-tag">{s.tag}</span>
+            <ul className="svc-list">
+                {s.points.map((p) => (
+                    <li key={p}>{p}</li>
+                ))}
+            </ul>
+            {/* mirrored footer, like a playing card */}
+            <div className="svc-front-bottom" aria-hidden>
+                <span className="svc-title">{s.title}</span>
+                <span className="svc-icon"><Icon size={18} strokeWidth={2.4} /></span>
+            </div>
+            <span className="svc-no" aria-hidden>{s.no}</span>
+            <span className="svc-shine" aria-hidden />
+        </div>
+    )
+}
 
 const WhatWeDo = () => {
+    const root = useRef(null)
+
+    useGSAP(
+        () => {
+            const cards = gsap.utils.toArray(".svc-card", root.current)
+            const flips = gsap.utils.toArray(".svc-flip", root.current)
+            const row = root.current.querySelector(".svc-row")
+            const mm = gsap.matchMedia()
+
+            // Desktop: pin the section; cards rise as a face-down stack, fan out, then flip one by one.
+            mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+                // distance from each card's resting spot to the middle of the row (offsetLeft ignores transforms)
+                const toCenter = (i) => row.offsetWidth / 2 - (cards[i].offsetLeft + cards[i].offsetWidth / 2)
+                const mid = (cards.length - 1) / 2
+
+                gsap.set(flips, { rotationY: 180 })
+
+                const tl = gsap.timeline({
+                    defaults: { ease: "power2.inOut" },
+                    scrollTrigger: {
+                        trigger: root.current,
+                        start: "top top",
+                        end: "+=260%",
+                        pin: ".svc-stage",
+                        scrub: 1,
+                        invalidateOnRefresh: true,
+                    },
+                })
+
+                tl.fromTo(
+                    cards,
+                    {
+                        x: (i) => toCenter(i) + (i - mid) * 6,
+                        y: () => window.innerHeight * 0.8,
+                        rotation: (i) => (i - mid) * 4,
+                    },
+                    { y: (i) => i * -4, duration: 1, stagger: 0.06, ease: "power3.out" },
+                )
+                    .from(".svc-sub", { autoAlpha: 0, y: 20, duration: 0.5 }, 0.2)
+                    // fan out in an arc
+                    .to(cards, {
+                        x: (i) => toCenter(i) * 0.55,
+                        y: (i) => Math.abs(i - mid) * 26,
+                        rotation: (i) => (i - mid) * 9,
+                        duration: 0.9,
+                    })
+                    // deal into the row
+                    .to(cards, { x: 0, y: 0, rotation: 0, duration: 1 })
+                    // flip, one after another
+                    .to(flips, { rotationY: 0, duration: 0.9, stagger: 0.22, ease: "power3.inOut" }, "-=0.55")
+                    .from(".svc-cta", { autoAlpha: 0, y: 24, duration: 0.5 }, "-=0.3")
+                    .to({}, { duration: 0.4 }) // small hold before unpinning
+            })
+
+            // Tablet & mobile: no pin. Each card flips over as it scrolls into view.
+            mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+                cards.forEach((card, i) => {
+                    const flip = flips[i]
+                    const tilt = i % 2 ? 7 : -7
+                    gsap.timeline({
+                        scrollTrigger: { trigger: card, start: "top 95%", end: "top 45%", scrub: 0.8 },
+                    })
+                        .fromTo(card, { y: 120, rotation: tilt, scale: 0.9 }, { y: 0, rotation: 0, scale: 1, ease: "power2.out", duration: 1 })
+                        .fromTo(flip, { rotationY: 180 }, { rotationY: 0, ease: "power2.inOut", duration: 0.8 }, 0.2)
+                })
+                gsap.from(".svc-cta", {
+                    autoAlpha: 0,
+                    y: 24,
+                    scrollTrigger: { trigger: ".svc-cta", start: "top 92%" },
+                })
+            })
+
+            // Hover: the card tilts toward the pointer and a light streak follows it.
+            mm.add("(hover: hover) and (prefers-reduced-motion: no-preference)", () => {
+                const offs = []
+                gsap.utils.toArray(".svc-tilt", root.current).forEach((el) => {
+                    const rx = gsap.quickTo(el, "rotationX", { duration: 0.5, ease: "power3.out" })
+                    const ry = gsap.quickTo(el, "rotationY", { duration: 0.5, ease: "power3.out" })
+                    const move = (e) => {
+                        const r = el.getBoundingClientRect()
+                        const px = (e.clientX - r.left) / r.width
+                        const py = (e.clientY - r.top) / r.height
+                        rx((0.5 - py) * 16)
+                        ry((px - 0.5) * 16)
+                        el.style.setProperty("--mx", `${px * 100}%`)
+                        el.style.setProperty("--my", `${py * 100}%`)
+                    }
+                    const leave = () => {
+                        rx(0)
+                        ry(0)
+                    }
+                    el.addEventListener("pointermove", move)
+                    el.addEventListener("pointerleave", leave)
+                    offs.push(() => {
+                        el.removeEventListener("pointermove", move)
+                        el.removeEventListener("pointerleave", leave)
+                    })
+                })
+                return () => offs.forEach((off) => off())
+            })
+        },
+        { scope: root },
+    )
+
     return (
-        <div className="w-full pb-10 lg:py-20 px-4 md:px-10 lg:px-20">
-            <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
-                className="text-center md:pt-2 mb-20"
-            >
-                <span className="video-slider-label">Services</span>
-                <h2 className="video-slider-heading">
-                    Our <span className="video-slider-heading--accent">Services</span>
-                </h2>
-            </motion.div>
+        <section ref={root} className="svc" aria-labelledby="svc-title">
+            <div className="svc-stage">
+                <div className="svc-head">
+                    <span className="video-slider-label">Services</span>
+                    <h2 id="svc-title" className="video-slider-heading">
+                        Our <span className="video-slider-heading--accent">Services</span>
+                    </h2>
+                    <p className="svc-sub">
+                        Four ways we make your brand impossible to scroll past, from the first frame to the final deploy.
+                    </p>
+                </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-7xl mx-auto">
-                {services.map((service, index) => (
-                    <motion.div
-                        key={service.id}
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: index * 0.15 }}
-                        viewport={{ once: true }}
-                        whileHover={{ y: -8 }}
-                        className="group relative bg-[#111111] border border-gray-800 rounded-3xl overflow-hidden hover:border-gray-700 hover:shadow-2xl hover:shadow-yellow-400/5 transition-all duration-500 flex flex-col"
-                    >
-                        {/* Image Container */}
-                        <div className="relative w-full h-[35vh] md:h-[45vh] lg:h-[40vh] overflow-hidden">
-                            <motion.img
-                                whileHover={{ scale: 1.05 }}
-                                transition={{ duration: 0.7, ease: "easeOut" }}
-                                src={service.image.src}
-                                alt={service.title}
-                                className="w-full h-full object-cover"
-                            />
-                            {/* Gradient Overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent"></div>
-                        </div>
-
-                        {/* Content */}
-                        <div className="flex-1 p-8 md:p-10 -mt-20 relative z-10 flex flex-col justify-end">
-                            <h3 className="text-white text-3xl font-bold mb-4">{service.title}</h3>
-                            <p className="text-gray-400 text-lg leading-relaxed mb-6">
-                                {service.desc}
-                            </p>
-
-                            <ul className="space-y-4 text-gray-300 mb-8 flex-1">
-                                {service.points.map((point, i) => (
-                                    <li key={i} className="flex items-start gap-3">
-                                        <span className="w-2 h-2 bg-yellow-400 rounded-full mt-2.5 flex-shrink-0 shadow-[0_0_8px_rgba(250,204,21,0.6)]"></span>
-                                        <span className="leading-snug">{point}</span>
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <div className="flex flex-wrap gap-2 mt-auto mb-8">
-                                {service.tech.map((tech) => (
-                                    <span
-                                        key={tech}
-                                        className="px-4 py-2 bg-black/50 border border-gray-800 rounded-full text-xs font-medium text-gray-300 group-hover:border-gray-700 transition-colors"
-                                    >
-                                        {tech}
-                                    </span>
-                                ))}
+                <ul className="svc-row">
+                    {services.map((s) => (
+                        <li key={s.no} className="svc-card">
+                            <div className="svc-tilt">
+                                <div className="svc-flip">
+                                    <CardFront s={s} />
+                                    <CardBack />
+                                </div>
                             </div>
-                            
-                            <Link href="/contact" className="w-full group/btn relative overflow-hidden rounded-xl bg-yellow-400 px-8 py-3.5 text-center font-bold text-black transition-all hover:bg-yellow-500 active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.2)] hover:shadow-[0_0_20px_rgba(250,204,21,0.4)]">
-                                <span className="relative z-10 flex items-center justify-center gap-2">
-                                    Get a Quote
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 transition-transform group-hover/btn:translate-x-1" viewBox="0 0 20 20" fill="currentColor">
-                                        <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                                    </svg>
-                                </span>
-                            </Link>
-                        </div>
-                    </motion.div>
-                ))}
+                        </li>
+                    ))}
+                </ul>
+
+                <div className="svc-cta">
+                    <Link
+                        href="/contact"
+                        className="group inline-flex items-center gap-2 rounded-full bg-yellow-400 px-7 py-3 font-bold text-black transition-all hover:bg-yellow-500 active:scale-95 shadow-[0_0_15px_rgba(250,204,21,0.25)] hover:shadow-[0_0_24px_rgba(250,204,21,0.45)]"
+                    >
+                        Get a Quote
+                        <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                    </Link>
+                    <Link href="/services" className="text-sm text-gray-400 underline-offset-4 hover:text-white hover:underline">
+                        See all services
+                    </Link>
+                </div>
             </div>
-        </div>
+        </section>
     )
 }
 

@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { motion } from 'motion/react';
 import { Phone, Instagram, Linkedin, Youtube, X } from 'lucide-react';
 
 const Form = () => {
@@ -41,37 +40,26 @@ const Form = () => {
         <section id="contact" className="w-full py-16 px-4 md:px-8 bg-black text-white font-sans">
             {/* Header */}
             <div className="text-center mb-12">
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                <h2
                     className="text-3xl sm:text-4xl font-bold mb-3"
                 >
                     Get in Touch
-                </motion.h2>
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ delay: 0.1 }}
+                </h2>
+                <p
                     className="text-white/50 text-sm sm:text-base font-light"
                 >
-                    Feel free to reach out, I'll get back to you soon.
-                </motion.p>
+                    Feel free to reach out, I&apos;ll get back to you soon.
+                </p>
             </div>
 
             {/* Content Container */}
             <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
 
                 {/* Left Column: Contact Details */}
-                <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
+                <div
                     className="w-full md:col-span-5 bg-[#121212] rounded-2xl gap-5 p-6 sm:p-8 flex flex-col"
                 >
-                    <h3 className="text-[#fbc02d] font-semibold text-[1.1rem] mb-3">Let's Connect</h3>
+                    <h3 className="text-[#fbc02d] font-semibold text-[1.1rem] mb-3">Let&apos;s Connect</h3>
                     <p className="text-[#a1a1aa] text-[0.9rem] mb-8 leading-relaxed max-w-[90%]">
                         Ready to start your project? Reach out through any of these channels.
                     </p>
@@ -121,14 +109,10 @@ const Form = () => {
                             </div>
                         </a>
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Right Column: Contact Form */}
-                <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
+                <div
                     className="w-full md:col-span-7 bg-[#121212] rounded-2xl p-6 sm:p-8"
                 >
                     <h3 className="text-[#fbc02d] font-semibold text-[1.1rem] mb-6">Send a Message</h3>
@@ -247,7 +231,7 @@ const Form = () => {
                             </button>
                         </div>
                     </form>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

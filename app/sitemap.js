@@ -1,40 +1,19 @@
-// app/sitemap.js
+import { pages, absoluteUrl } from "@/lib/site"
+import { websites } from "./portfolio/data"
 
+const priority = { "/": 1, "/services": 0.9, "/portfolio": 0.9, "/pricing": 0.8, "/contact": 0.8, "/about": 0.7 }
+
+// Built once per deploy, so lastModified is the deploy date.
 export default function sitemap() {
-    const baseUrl = 'https://vzualvibe.in'; // Aapka exact domain
-
-    const routes = [
-        {
-            url: `${baseUrl}/`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 1, // Home page: Sabse important
-        },
-        {
-            url: `${baseUrl}/services`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.9, // Services: Jahan aapne web dev/video editing mention kiya hoga
-        },
-        {
-            url: `${baseUrl}/portfolio`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.8, // Portfolio: Regular updates ke liye
-        },
-        {
-            url: `${baseUrl}/about`,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.5,
-        },
-        {
-            url: `${baseUrl}/contact`,
-            lastModified: new Date(),
-            changeFrequency: 'yearly',
-            priority: 0.5,
-        },
-    ];
-
-    return routes;
+    const now = new Date()
+    return pages.map((p) => ({
+        url: absoluteUrl(p.path),
+        lastModified: now,
+        changeFrequency: p.path === "/portfolio" ? "weekly" : "monthly",
+        priority: priority[p.path] ?? 0.5,
+        images: [
+            absoluteUrl(p.path === "/" ? "/opengraph-image" : `${p.path}/opengraph-image`),
+            ...(p.path === "/portfolio" ? websites.map((w) => absoluteUrl(w.image)) : []),
+        ],
+    }))
 }

@@ -1,13 +1,12 @@
 "use client"
 
 import Link from "next/link"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 
 const navLinks = [
     { label: "Home", href: "/" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "Services", href: "/services" },
-    { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
 ]
@@ -15,29 +14,18 @@ const navLinks = [
 export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false)
     const [showNavbar, setShowNavbar] = useState(true)
-    const [lastScroll, setLastScroll] = useState(0)
+    const lastScroll = useRef(0)
 
     useEffect(() => {
         const handleScroll = () => {
-            const currentScroll = window.scrollY
-
-            if (currentScroll <= 0) {
-                setShowNavbar(true)
-                return
-            }
-
-            if (currentScroll > lastScroll) {
-                setShowNavbar(false)
-            } else {
-                setShowNavbar(true)
-            }
-
-            setLastScroll(currentScroll)
+            const current = window.scrollY
+            setShowNavbar(current <= 0 || current < lastScroll.current)
+            lastScroll.current = current
         }
 
-        window.addEventListener("scroll", handleScroll)
+        window.addEventListener("scroll", handleScroll, { passive: true })
         return () => window.removeEventListener("scroll", handleScroll)
-    }, [lastScroll])
+    }, [])
 
     return (
         <header
@@ -56,19 +44,22 @@ export default function Navbar() {
                 }}
             >
                 {/* Logo */}
-                <a
+                <Link
                     href="/"
+                    aria-label="VzualVibe home"
                     className="flex items-center text-white text-lg sm:text-xl tracking-wider transition-colors duration-300 hover:text-amber-400"
                 >
                     <div className="logo w-[14vw] h-[6vh] md:w-[5vw] rounded-[60px] my-auto">
                         <img
-                            src="https://ik.imagekit.io/vzualvibe/freepik__background__43968.png?updatedAt=1759289482917"
-                            alt="Brand"
-                            className="w-full h-full object-cover"
+                            src="/images/logo-nav.png"
+                            alt="VzualVibe logo"
+                            width={96}
+                            height={96}
+                            className="w-full h-full object-contain"
                         />
                     </div>
                     vzualvibe
-                </a>
+                </Link>
 
                 {/* Desktop Nav Links */}
                 <ul className="hidden md:flex items-center gap-7">
@@ -98,6 +89,7 @@ export default function Navbar() {
                     onClick={() => setMobileOpen(!mobileOpen)}
                     className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-[5px] group"
                     aria-label="Toggle menu"
+                    aria-expanded={mobileOpen}
                 >
                     <span
                         className={`block w-5 h-[2px] bg-white/80 rounded-full transition-all duration-300 ${mobileOpen ? "rotate-45 translate-y-[7px]" : ""
@@ -131,7 +123,7 @@ export default function Navbar() {
                 >
                     <ul className="flex flex-col py-3">
                         {navLinks.map((link) => (
-                            <Link
+                            <li key={link.label}><Link
                                 href={link.href}
                                 onClick={() => setMobileOpen(false)}
                                 className={`block text-sm font-medium tracking-wide uppercase transition-all duration-300
@@ -141,7 +133,7 @@ export default function Navbar() {
                                     }`}
                             >
                                 {link.label}
-                            </Link>
+                            </Link></li>
                         ))}
                     </ul>
                 </div>

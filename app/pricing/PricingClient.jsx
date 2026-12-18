@@ -5,73 +5,8 @@ import { motion } from "motion/react"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import Link from "next/link"
+import { plans } from "./plans"
 
-const plans = [
-    {
-        id: "plan-a",
-        label: "PLAN A",
-        name: "Growth Plan",
-        price: "18,000",
-        badge: null,
-        badgeColor: null,
-        borderColor: "rgba(234, 139, 6, 0.25)",
-        glowColor: "rgba(234, 139, 6, 0.06)",
-        features: [
-            "8 reels per month — shot & edited",
-            "High-quality editing with captions & transitions",
-            "Hashtag research & content strategy",
-            "Instagram & YouTube Shorts posting",
-            "Basic performance tracking & monthly report",
-            "Dedicated account manager",
-        ],
-        cta: "Get Growth Plan",
-        ctaStyle: "outline",
-    },
-    {
-        id: "plan-b",
-        label: "PLAN B",
-        name: "PR & Branding",
-        price: "40,000",
-        badge: "MOST POPULAR",
-        badgeColor: "#22c55e",
-        borderColor: "rgba(34, 197, 94, 0.4)",
-        glowColor: "rgba(34, 197, 94, 0.08)",
-        features: [
-            "16 reels per month — shot & edited",
-            "Complete social media management",
-            "Branding-focused content strategy",
-            "Organic marketing & audience growth",
-            "Post boosting & profile optimization",
-            "Audience engagement & growth management",
-            "Bi-weekly performance reports",
-            "Priority support & dedicated strategist",
-        ],
-        cta: "Get PR & Branding",
-        ctaStyle: "solid-orange",
-    },
-    {
-        id: "plan-c",
-        label: "PLAN C",
-        name: "Business Growth",
-        price: "70,000",
-        badge: "BEST VALUE",
-        badgeColor: "#f97316",
-        borderColor: "rgba(249, 115, 22, 0.4)",
-        glowColor: "rgba(249, 115, 22, 0.08)",
-        features: [
-            "20 reels per month — shot & edited",
-            "Everything in PR & Branding",
-            "Free lead generation — ₹2L ad budget",
-            "Drone shoot (1 per month)",
-            "Full paid ads management",
-            "Landing page & conversion optimization",
-            "Weekly strategy calls",
-            "Dedicated creative director",
-        ],
-        cta: "Get Business Growth",
-        ctaStyle: "solid-orange",
-    },
-]
 
 export default function PricingClient() {
     return (
@@ -224,7 +159,7 @@ export default function PricingClient() {
                     </h2>
                     <p className="pricing-custom-sub">
                         We build bespoke solutions tailored to your exact needs.
-                        Let's talk.
+                        Let&apos;s talk.
                     </p>
                     <Link href="/contact" className="pricing-custom-cta">
                         Contact Us →

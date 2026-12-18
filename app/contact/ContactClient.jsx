@@ -22,12 +22,13 @@ const ContactClient = () => {
                     <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-[80px] -mr-32 -mt-32" />
                     <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] -ml-32 -mb-32" />
 
-                    <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight relative z-10">
+                    <h1 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight relative z-10">
                         Let’s Start Your Project
-                    </h2>
+                        <span className="sr-only"> with VzualVibe, Gorakhpur</span>
+                    </h1>
 
                     <p className="text-gray-400 text-lg mb-8 max-w-2xl mx-auto relative z-10">
-                        Have an idea, brand, or project in mind? Tell us what you're looking for
+                        Have an idea, brand, or project in mind? Tell us what you&apos;re looking for
                         and our team at <span className="text-white font-semibold">VzualVibe</span> will help turn it into
                         a powerful website or high-impact video.
                     </p>

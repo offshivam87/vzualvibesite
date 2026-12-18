@@ -1,5 +1,5 @@
 import React from 'react';
-import { Instagram, Linkedin, Youtube, Mail, MapPin, Phone, X } from 'lucide-react';
+import { Instagram, Linkedin, Mail, MapPin, Phone, X } from 'lucide-react';
 import Link from 'next/link';
 
 const Footer = () => {
@@ -19,16 +19,16 @@ const Footer = () => {
                             vzualvibe
                         </div>
                         <p className="text-[#a1a1aa] text-sm leading-relaxed mb-8 max-w-sm">
-                            Expert web development and cinematic video editing designed to convert your viewers into loyal customers. Don't just exist online. Dominate.
+                            Social media marketing, video editing and website development agency in Gorakhpur. Don&apos;t just exist online. Dominate.
                         </p>
                         <div className="flex items-center gap-4">
-                            <a href="https://www.instagram.com/vzualvibe/" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-[#a1a1aa] hover:bg-[#fbc02d] hover:text-black transition-all duration-300">
+                            <a href="https://www.instagram.com/vzualvibe/" target="_blank" rel="noopener noreferrer" aria-label="VzualVibe on Instagram" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-[#a1a1aa] hover:bg-[#fbc02d] hover:text-black transition-all duration-300">
                                 <Instagram size={18} />
                             </a>
-                            <a href="https://www.linkedin.com/company/vzualvibe-media" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-[#a1a1aa] hover:bg-[#fbc02d] hover:text-black transition-all duration-300">
+                            <a href="https://www.linkedin.com/company/vzualvibe-media" target="_blank" rel="noopener noreferrer" aria-label="VzualVibe on LinkedIn" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-[#a1a1aa] hover:bg-[#fbc02d] hover:text-black transition-all duration-300">
                                 <Linkedin size={18} />
                             </a>
-                            <a href="https://x.com/VzualvibeMedia" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-[#a1a1aa] hover:bg-[#fbc02d] hover:text-black transition-all duration-300">
+                            <a href="https://x.com/VzualvibeMedia" target="_blank" rel="noopener noreferrer" aria-label="VzualVibe on X (Twitter)" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-[#a1a1aa] hover:bg-[#fbc02d] hover:text-black transition-all duration-300">
                                 <X size={18} />
                             </a>
                         </div>
@@ -38,7 +38,7 @@ const Footer = () => {
                     <div className="md:col-span-3 lg:col-span-2 lg:col-start-7">
                         <h4 className="text-white font-semibold mb-6 uppercase text-[0.85rem] tracking-wider">Navigation</h4>
                         <ul className="space-y-3">
-                            <li><Link href="/home" className="text-[#a1a1aa] hover:text-[#fbc02d] text-sm transition-colors duration-300 inline-block">Home</Link></li>
+                            <li><Link href="/" className="text-[#a1a1aa] hover:text-[#fbc02d] text-sm transition-colors duration-300 inline-block">Home</Link></li>
                             <li><Link href="/portfolio" className="text-[#a1a1aa] hover:text-[#fbc02d] text-sm transition-colors duration-300 inline-block">Portfolio</Link></li>
                             <li><Link href="/services" className="text-[#a1a1aa] hover:text-[#fbc02d] text-sm transition-colors duration-300 inline-block">Services</Link></li>
                             <li><Link href="/about" className="text-[#a1a1aa] hover:text-[#fbc02d] text-sm transition-colors duration-300 inline-block">About Us</Link></li>
@@ -54,19 +54,16 @@ const Footer = () => {
                                 <Mail size={18} className="text-[#fbc02d] shrink-0 mt-0.5" />
                                 <a href="mailto:vzualvibemedia@gmail.com" className="hover:text-white transition-colors duration-300">vzualvibemedia@gmail.com</a>
                             </li>
-                            <li className="flex items-start gap-3 text-[#a1a1aa] text-sm md:hidden lg:flex">
+                            <li className="flex items-start gap-3 text-[#a1a1aa] text-sm">
                                 <Phone size={18} className="text-[#fbc02d] shrink-0 mt-0.5" />
-                                <a href="tel:+919935646806" className="hover:text-white transition-colors duration-300">+91 9935646806</a>
-                            </li>
-                            <li className="flex items-start gap-3 text-[#a1a1aa] text-sm hidden md:flex lg:hidden">
-                                <Phone size={18} className="text-[#fbc02d] shrink-0 mt-0.5" />
-                                <a href="tel:+919935646806" className="hover:text-white transition-colors duration-300 text-left">
-                                    +91<br />99356<br />46806
-                                </a>
+                                <span className="flex flex-col gap-1">
+                                    <a href="tel:+919935646806" className="hover:text-white transition-colors duration-300">+91 99356 46806</a>
+                                    <a href="tel:+918853106016" className="hover:text-white transition-colors duration-300">+91 88531 06016</a>
+                                </span>
                             </li>
                             <li className="flex items-start gap-3 text-[#a1a1aa] text-sm">
                                 <MapPin size={18} className="text-[#fbc02d] shrink-0 mt-0.5" />
-                                <span>Greater Noida,<br />Uttar Pradesh, India</span>
+                                <address className="not-italic">Vikas Nagar Colony, Bargadwa,<br />Gorakhpur, Uttar Pradesh 273007</address>
                             </li>
                         </ul>
                     </div>
@@ -75,7 +72,12 @@ const Footer = () => {
                 {/* Bottom Bar */}
                 <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
                     <p className="text-[#666] text-[0.8rem]">
-                        &copy; {currentYear} VzualVibe. All rights reserved.
+                        &copy; {currentYear} VzualVibe, Gorakhpur. All rights reserved.
+                    </p>
+                    <p className="text-[#666] text-[0.8rem] text-center md:text-right">
+                        <Link href="/services" className="hover:text-[#fbc02d]">Social Media Marketing</Link>{" · "}
+                        <Link href="/services" className="hover:text-[#fbc02d]">Video Editing</Link>{" · "}
+                        <Link href="/services" className="hover:text-[#fbc02d]">Website Development</Link>{" in Gorakhpur"}
                     </p>
 
                 </div>
